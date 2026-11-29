@@ -2,7 +2,7 @@
 {
     // Matrix de leitura
     // Marcelo Carreta
-    static public double[,] Matrix_Read()
+    public static double[,] Matrix_Read()
     {
         double[,] r;
 
@@ -29,7 +29,7 @@
 
     // Multiplicação por um escalar
     // Marcelo Carreta
-    static public double[,] Matrix_Scalar_Mult(int a, double[,] m)
+    public static double[,] Matrix_Scalar_Mult(int a, double[,] m)
     {
         double[,] r;
         r = new double[m.GetLength(0), m.GetLength(1)];
@@ -47,19 +47,39 @@
 
     // Soma de matrizes
     // Jaime Domingos
-    static public void Matrix_Add()
-    {
-    }
+    public static void Matrix_Add() { }
 
     // Multiplicação de matrizes
     // Eltino Domingos
-    static public void Matrix_Mult()
+    public static double[,] Matrix_Mult(double[,] a, double[,] b)
     {
+        int rowsA = a.GetLength(0);
+        int colsA = a.GetLength(1);
+        int rowsB = b.GetLength(0);
+        int colsB = b.GetLength(1);
+
+        if (colsA != rowsB)
+            throw new ArgumentException("Matrix dimensions are incompatible.");
+
+        double[,] result = new double[rowsA, colsB];
+
+        for (int i = 0; i < rowsA; i++)
+        {
+            for (int j = 0; j < colsB; j++)
+            {
+                for (int k = 0; k < colsA; k++)
+                {
+                    result[i, j] += a[i, k] * b[k, j];
+                }
+            }
+        }
+
+        return result;
     }
 
     // Inversa de uma matriz 2×2
     //  Uveli Afonso
-    static public double[,]? Matrix_Inverse_2x2(double[,] m)
+    public static double[,]? Matrix_Inverse_2x2(double[,] m)
     {
         double[,] r = new double[2, 2];
         double det = Matrix_Determinant_2x2(m);
@@ -77,12 +97,11 @@
 
             return r;
         }
-
     }
 
     // Determinante de uma matriz 3×3 por Laplace
     // Uveli Afonso
-    static public double Matrix_Determinant_3x3(double[,] m)
+    public static double Matrix_Determinant_3x3(double[,] m)
     {
         double a11 = Math.Pow(-1, 1 + 1) * m[0, 0] * (m[1, 1] * m[2, 2] - m[1, 2] * m[2, 1]);
         double a12 = Math.Pow(-1, 1 + 2) * m[0, 1] * (m[1, 0] * m[2, 2] - m[1, 2] * m[2, 0]);
@@ -93,38 +112,34 @@
 
     // Transposta de uma matriz
     // Jaime Domingos
-    static public void Matrix_Transpose()
-    {
-    }
+    public static void Matrix_Transpose() { }
 
     // Verificar se uma matriz é diagonal
     // Marcelo Carreta
-    static public void Matrix_IsDiagonal()
-    {
-    }
+    public static void Matrix_IsDiagonal() { }
 
     // Verificar se uma matriz é triangular superior
     // Jaime Domingos
-    static public void Matrix_IsUpperTriangular()
-    {
-    }
+    public static void Matrix_IsUpperTriangular() { }
 
     // Imprime uma matriz de forma legível; usada para testar todas as outras funções.
     // Eltino Domingos
-    static public void Matrix_Print(double[,] m)
+    public static void Matrix_Print(double[,] m)
     {
         for (int i = 0; i < m.GetLength(0); i++)
         {
+            Console.Write("\n[");
             for (int j = 0; j < m.GetLength(1); j++)
             {
-                Console.Write($"{m[i, j]},");
+                Console.Write($" {m[i, j]}");
             }
+            Console.Write(" ]");
         }
     }
 
     // Determinante de uma matriz 2x2; é a base do Matrix_Inverse_2x2 e do Matrix_Determinant_3x3.
     // Uveli Afonso
-    static public double Matrix_Determinant_2x2(double[,] m)
+    public static double Matrix_Determinant_2x2(double[,] m)
     {
         return m[0, 0] * m[1, 1] - m[0, 1] * m[1, 0];
     }
@@ -135,6 +150,7 @@
         // Matrix_Print(Matrix_Scalar_Mult(2, Matrix_Read()));
         //Console.WriteLine($"A Determinante da matriz 3x3 é: {Matrix_Determinant_3x3(Matrix_Read())}");
         //Console.WriteLine($"{Matrix_Determinant_2x2(Matrix_Read())}");
-        Console.WriteLine($"{Matrix_Inverse_2x2(Matrix_Read())}");
+        //Console.WriteLine($"{Matrix_Inverse_2x2(Matrix_Read())}");
+        //Matrix_Print(Matrix_Mult(Matrix_Read(), Matrix_Read()));
     }
 }
