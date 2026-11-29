@@ -33,7 +33,6 @@
     {
         double[,] r;
         r = new double[m.GetLength(0), m.GetLength(1)];
-
         for (int i = 0; i < m.GetLength(0); i++)
         {
             for (int j = 0; j < m.GetLength(1); j++)
@@ -41,7 +40,6 @@
                 r[i, j] = a * m[i, j];
             }
         }
-
         return r;
     }
 
@@ -144,13 +142,94 @@
         return m[0, 0] * m[1, 1] - m[0, 1] * m[1, 0];
     }
 
+    // Eltino Domingos
+    private static int operations_menu()
+    {
+        double[,] operatedMatrix = null;
+        double[,] operatedMatrixB;
+
+        Console.WriteLine("\n===== MENU DE MATRIZES =====");
+        Console.WriteLine("0 - Sair");
+        Console.WriteLine("1 - Multiplicação por escalar");
+        Console.WriteLine("2 - Multiplicação de matrizes");
+        Console.WriteLine("3 - Inversa 2x2");
+        Console.WriteLine("4 - Determinante 2x2");
+        Console.WriteLine("5 - Determinante 3x3");
+        Console.WriteLine("============================");
+        Console.Write("Digite a sua opção -> ");
+
+        if (!int.TryParse(Console.ReadLine(), out int menu_option))
+        {
+            Console.WriteLine("Insira números!");
+            return 1; // volta para o menu
+        }
+
+        switch (menu_option)
+        {
+            case 0:
+                return 0; // SAI
+
+            case 1:
+                Console.Write("Digite o escalar -> ");
+                int c = int.Parse(Console.ReadLine());
+                operatedMatrix = Matrix_Scalar_Mult(c, Matrix_Read());
+                break;
+            case 2:
+                operatedMatrix = Matrix_Read();
+                operatedMatrixB = Matrix_Read();
+
+                if (operatedMatrix.GetLength(1) != operatedMatrixB.GetLength(0))
+                {
+                    Console.WriteLine("Multiplicação impossível!");
+                    return 1; // volta para o menu
+                }
+                operatedMatrix = Matrix_Mult(operatedMatrix, operatedMatrixB);
+                break;
+            case 3:
+                operatedMatrix = Matrix_Inverse_2x2(Matrix_Read());
+                if (operatedMatrix == null)
+                {
+                    Console.WriteLine("Matriz Singular, sem inversa e det(...) = 0");
+                    return 1;
+                }
+                break;
+            case 4:
+                Console.WriteLine($"Det 2x2 = {Matrix_Determinant_2x2(Matrix_Read())}");
+                return 1;
+            case 5:
+                Console.WriteLine($"Det 3x3 = {Matrix_Determinant_3x3(Matrix_Read())}");
+                return 1;
+            default:
+                Console.WriteLine("Opção inválida!");
+                return 1;
+        }
+
+        if (operatedMatrix != null)
+        {
+            Console.WriteLine("\nResultado:");
+            Matrix_Print(operatedMatrix);
+            Console.WriteLine();
+        }
+
+        return 1; // continua no menu
+    }
+
     static void Main(string[] args)
     {
-        // Matrix_Print(Matrix_Read());
-        // Matrix_Print(Matrix_Scalar_Mult(2, Matrix_Read()));
-        //Console.WriteLine($"A Determinante da matriz 3x3 é: {Matrix_Determinant_3x3(Matrix_Read())}");
-        //Console.WriteLine($"{Matrix_Determinant_2x2(Matrix_Read())}");
-        //Console.WriteLine($"{Matrix_Inverse_2x2(Matrix_Read())}");
-        //Matrix_Print(Matrix_Mult(Matrix_Read(), Matrix_Read()));
+        int continuar = 1;
+
+        while (continuar == 1)
+        {
+            continuar = operations_menu();
+
+            if (continuar == 1)
+            {
+                Console.WriteLine("\nPressione ENTER para continuar...");
+                Console.ReadLine();
+                Console.Clear();
+            }
+        }
+
+        Console.WriteLine("Programa terminado!");
     }
 }
