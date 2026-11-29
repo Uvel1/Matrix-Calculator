@@ -59,17 +59,34 @@
 
     // Inversa de uma matriz 2×2
     //  Uveli Afonso
-    static public void Matrix_Inverse_2x2()
+    static public double[,]? Matrix_Inverse_2x2(double[,] m)
     {
+        double[,] r = new double[2, 2];
+        double det = Matrix_Determinant_2x2(m);
+
+        if (det == 0)
+        {
+            return null;
+        }
+        else
+        {
+            r[0, 0] = m[1, 1] / det;
+            r[0, 1] = -m[0, 1] / det;
+            r[1, 0] = -m[1, 0] / det;
+            r[1, 1] = m[0, 0] / det;
+
+            return r;
+        }
+
     }
 
     // Determinante de uma matriz 3×3 por Laplace
     // Uveli Afonso
     static public double Matrix_Determinant_3x3(double[,] m)
     {
-        double a11 = Math.Pow(-1, 1 + 1) * (m[1, 1] * m[2, 2] - m[1, 2] * m[2, 1]);
-        double a12 = Math.Pow(-1, 1 + 2) * (m[1, 0] * m[2, 2] - m[1, 2] * m[2, 0]);
-        double a13 = Math.Pow(-1, 1 + 3) * (m[1, 0] * m[2, 1] - m[1, 1] * m[2, 0]);
+        double a11 = Math.Pow(-1, 1 + 1) * m[0, 0] * (m[1, 1] * m[2, 2] - m[1, 2] * m[2, 1]);
+        double a12 = Math.Pow(-1, 1 + 2) * m[0, 1] * (m[1, 0] * m[2, 2] - m[1, 2] * m[2, 0]);
+        double a13 = Math.Pow(-1, 1 + 3) * m[0, 2] * (m[1, 0] * m[2, 1] - m[1, 1] * m[2, 0]);
 
         return a11 + a12 + a13;
     }
@@ -118,5 +135,6 @@
         // Matrix_Print(Matrix_Scalar_Mult(2, Matrix_Read()));
         //Console.WriteLine($"A Determinante da matriz 3x3 é: {Matrix_Determinant_3x3(Matrix_Read())}");
         //Console.WriteLine($"{Matrix_Determinant_2x2(Matrix_Read())}");
+        Console.WriteLine($"{Matrix_Inverse_2x2(Matrix_Read())}");
     }
 }
