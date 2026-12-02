@@ -127,7 +127,29 @@
 
     // Verificar se uma matriz é diagonal
     // Marcelo Carreta
-    public static void Matrix_IsDiagonal() { }
+    public static void Matrix_IsDiagonal(double[,] m)
+    {
+        bool isDiagonal = true;
+
+        for (int i = 0; i < m.GetLength(0); i++)
+        {
+            for (int j = 0; j < m.GetLength(1); j++)
+            {
+                if (i != j && m[i, j] != 0)
+                {
+                    isDiagonal = false;
+                    break;
+                }
+            }
+            if (!isDiagonal)
+                break;
+        }
+
+        if (isDiagonal)
+            Console.WriteLine("A matriz é diagonal.");
+        else
+            Console.WriteLine("A matriz não é diagonal.");
+    }
 
     // Verificar se uma matriz é triangular superior
     // Jaime Domingos
@@ -169,7 +191,6 @@
         Console.WriteLine("3 - Inversa 2x2");
         Console.WriteLine("4 - Determinante 2x2");
         Console.WriteLine("5 - Determinante 3x3");
-        Console.WriteLine("6 - Adição de matrizes");
         Console.WriteLine("============================");
         Console.Write("Digite a sua opção -> ");
 
@@ -214,11 +235,6 @@
             case 5:
                 Console.WriteLine($"Det 3x3 = {Matrix_Determinant_3x3(Matrix_Read())}");
                 return 1;
-            case 6:
-                double[,] matrixA = Matrix_Read();
-                double[,] matrixB = Matrix_Read();
-                operatedMatrix = Matrix_Add(matrixA, matrixB);
-                break;
             default:
                 Console.WriteLine("Opção inválida!");
                 return 1;
