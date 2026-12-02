@@ -45,7 +45,20 @@
 
     // Soma de matrizes
     // Jaime Domingos
-    public static void Matrix_Add() { }
+    public static double[,] Matrix_Add(double[,] a, double[,] b)
+    {
+        double[,] r = new double[a.GetLength(0), a.GetLength(1)];
+
+        for (int i = 0; i < a.GetLength(0); i++)
+        {
+            for (int j = 0; j < a.GetLength(1); j++)
+            {
+                r[i, j] = a[i, j] + b[i, j];
+            }
+        }
+
+        return r;
+    }
 
     // Multiplicação de matrizes
     // Eltino Domingos
@@ -141,8 +154,8 @@
     {
         return m[0, 0] * m[1, 1] - m[0, 1] * m[1, 0];
     }
-	
-	// Menu para interação com as operações
+
+    // Menu para interação com as operações
     // Eltino Domingos
     private static int operations_menu()
     {
@@ -156,6 +169,7 @@
         Console.WriteLine("3 - Inversa 2x2");
         Console.WriteLine("4 - Determinante 2x2");
         Console.WriteLine("5 - Determinante 3x3");
+        Console.WriteLine("6 - Adição de matrizes");
         Console.WriteLine("============================");
         Console.Write("Digite a sua opção -> ");
 
@@ -200,6 +214,11 @@
             case 5:
                 Console.WriteLine($"Det 3x3 = {Matrix_Determinant_3x3(Matrix_Read())}");
                 return 1;
+            case 6:
+                double[,] matrixA = Matrix_Read();
+                double[,] matrixB = Matrix_Read();
+                operatedMatrix = Matrix_Add(matrixA, matrixB);
+                break;
             default:
                 Console.WriteLine("Opção inválida!");
                 return 1;
