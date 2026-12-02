@@ -29,7 +29,7 @@
 
     // Multiplicação por um escalar
     // Marcelo Carreta
-    static public double[,] Matrix_Scalar_Mult(int a, double[,] m)
+    static public double[,] Matrix_Scalar_Mult(double a, double[,] m)
     {
         double[,] r;
         r = new double[m.GetLength(0), m.GetLength(1)];
