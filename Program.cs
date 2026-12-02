@@ -123,7 +123,19 @@
 
     // Transposta de uma matriz
     // Jaime Domingos
-    public static void Matrix_Transpose() { }
+    public static double[,] Matrix_Transpose(double[,] a)
+    {
+        double[,] r = new double[a.GetLength(0), a.GetLength(1)];
+
+        for (int i = 0; i < a.GetLength(0); i++)
+        {
+            for (int j = 0; j < a.GetLength(1); j++)
+            {
+                r[j, i] = a[i, j];
+            }
+        }
+        return r;
+    }
 
     // Verificar se uma matriz é diagonal
     // Marcelo Carreta
@@ -170,6 +182,8 @@
         Console.WriteLine("4 - Determinante 2x2");
         Console.WriteLine("5 - Determinante 3x3");
         Console.WriteLine("6 - Adição de matrizes");
+        Console.WriteLine("7 - Transposta de matriz");
+        Console.WriteLine("8 - Verificar Diagonalidade");
         Console.WriteLine("============================");
         Console.Write("Digite a sua opção -> ");
 
@@ -215,10 +229,16 @@
                 Console.WriteLine($"Det 3x3 = {Matrix_Determinant_3x3(Matrix_Read())}");
                 return 1;
             case 6:
-                double[,] matrixA = Matrix_Read();
-                double[,] matrixB = Matrix_Read();
-                operatedMatrix = Matrix_Add(matrixA, matrixB);
+                operatedMatrix = Matrix_Read();
+                operatedMatrixB = Matrix_Read();
+                operatedMatrix = Matrix_Add(operatedMatrix, operatedMatrixB);
                 break;
+			case 7:
+                operatedMatrix = Matrix_Transpose(Matrix_Read());
+                break;
+			case 8:
+				operatedMatrix = Matrix_IsDiagonal(Matrix_Read());
+				break;
             default:
                 Console.WriteLine("Opção inválida!");
                 return 1;
