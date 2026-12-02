@@ -29,7 +29,7 @@
 
     // Multiplicação por um escalar
     // Marcelo Carreta
-    public static double[,] Matrix_Scalar_Mult(int a, double[,] m)
+    public static double[,] Matrix_Scalar_Mult(double a, double[,] m)
     {
         double[,] r;
         r = new double[m.GetLength(0), m.GetLength(1)];
@@ -172,7 +172,7 @@
 
             case 1:
                 Console.Write("Digite o escalar -> ");
-                int c = int.Parse(Console.ReadLine());
+                double c = double.Parse(Console.ReadLine());
                 operatedMatrix = Matrix_Scalar_Mult(c, Matrix_Read());
                 break;
             case 2:
