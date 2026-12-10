@@ -123,10 +123,9 @@
 
     // Transposta de uma matriz
     // Jaime Domingos
-    //FIXME:: Funciona para matrizes quadradas, mas dá crash no índex quando são retangulares.
     public static double[,] Matrix_Transpose(double[,] a)
     {
-        double[,] r = new double[a.GetLength(0), a.GetLength(1)];
+        double[,] r = new double[a.GetLength(1), a.GetLength(0)];
 
         for (int i = 0; i < a.GetLength(0); i++)
         {
