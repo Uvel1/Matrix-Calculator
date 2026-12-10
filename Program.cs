@@ -140,9 +140,14 @@
 
     // Verificar se uma matriz é diagonal
     // Marcelo Carreta
-    //BUG: Lógica mal implementada, precisa de revisão.
     public static void Matrix_IsDiagonal(double[,] m)
     {
+        if (!(m.GetLength(0) == m.GetLength(1)))
+        {
+            Console.WriteLine("A matriz não é quadrada, então não pode ser Diagonal!");
+            return;
+        }
+
         bool isDiagonal = true;
 
         for (int i = 0; i < m.GetLength(0); i++)
