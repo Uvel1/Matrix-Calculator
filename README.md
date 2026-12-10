@@ -67,8 +67,6 @@ Matrix-Calculator.csproj   Configuração do projeto
 
 Correções e funcionalidades previstas:
 
-- **Transposta:** funciona apenas com matrizes quadradas; falha com matrizes retangulares. A corrigir.
-- **Verificar diagonalidade:** só deve ser possível para matrizes quadradas. A corrigir.
 - **Matriz triangular superior:** função ainda não implementada.
 
 ## Autores
