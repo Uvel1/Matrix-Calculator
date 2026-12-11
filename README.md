@@ -65,9 +65,8 @@ Matrix-Calculator.csproj   Configuração do projeto
 
 ## Estado do projeto
 
-Correções e funcionalidades previstas:
 
-- **Matriz triangular superior:** função ainda não implementada.
+- Concluída todas as funções.
 
 ## Autores
 
