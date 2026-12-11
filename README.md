@@ -16,6 +16,7 @@ Calculadora de matrizes para a linha de comandos, escrita em C#. Foi desenvolvid
 | 6 | Adição de matrizes |
 | 7 | Transposta de matriz |
 | 8 | Verificar diagonalidade |
+| 9 | Verificar Matriz Triangular Superior|
 | 0 | Sair |
 
 ## Requisitos
