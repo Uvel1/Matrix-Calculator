@@ -171,7 +171,7 @@
 
     // Verificar se uma matriz é triangular superior
     // Jaime Domingos
-    public static bool Matrix_IsUpperTriangular(double [,] m)
+    public static bool Matrix_IsUpperTriangular(double[,] m)
     {
         int linhas = m.GetLength(0);
         int colunas = m.GetLength(1);
@@ -287,12 +287,12 @@
             case 8:
                 Matrix_IsDiagonal(Matrix_Read());
                 break;
-			case 9:
-				if (Matrix_IsUpperTriangular(Matrix_Read()))
-					Console.WriteLine("A Matriz é Triangular Superior!");
-				else
-					Console.WriteLine("A Matriz não é Triangular Superior!");
-				return 1;
+            case 9:
+                if (Matrix_IsUpperTriangular(Matrix_Read()))
+                    Console.WriteLine("A Matriz é Triangular Superior!");
+                else
+                    Console.WriteLine("A Matriz não é Triangular Superior!");
+                return 1;
             default:
                 Console.WriteLine("Opção inválida!");
                 return 1;
